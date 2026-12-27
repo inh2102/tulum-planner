@@ -92,13 +92,28 @@ function initShared(){
    A slot shows its first option until another is picked. An optional slot (drinks, a walk)
    shows nothing until one is picked. "Leave this free" is stored as "<day>__skip_<slot>". */
 function skipKey(d,s){ return d.id+"__skip_"+s.id; }
-function chosen(d,s){
+/* What was picked by hand: an option id, null for "left free", undefined for nothing yet. */
+function explicit(d,s){
   if(picked(skipKey(d,s))) return null;
   for(var i=0;i<s.opts.length;i++){ if(picked(d.id+"__"+s.opts[i])) return s.opts[i]; }
-  return s.optional?null:s.opts[0];
+  return undefined;
+}
+/* With nothing picked, a slot suggests its first option, skipping any whose group ("grp", such as
+   the ruins) is already in the day: chosen in an earlier slot, or picked by hand in a later one. */
+function chosen(d,s){
+  var e=explicit(d,s); if(e!==undefined) return e;
+  if(s.optional) return null;
+  var taken={}, at=d.slots.indexOf(s);
+  d.slots.forEach(function(o,j){
+    if(o===s) return;
+    var id=j<at?chosen(d,o):explicit(d,o);
+    if(id&&P[id].grp) taken[P[id].grp]=1;
+  });
+  for(var i=0;i<s.opts.length;i++){ var g=P[s.opts[i]].grp; if(!g||!taken[g]) return s.opts[i]; }
+  return s.opts[0];
 }
 function choose(d,s,id){
-  s.opts.forEach(function(o,i){ setPick(d.id+"__"+o, o===id&&(i>0||!!s.optional)); });
+  s.opts.forEach(function(o,i){ setPick(d.id+"__"+o, o===id&&(i>0||!!s.optional||!!P[o].grp)); });
   setPick(skipKey(d,s), id===null&&!s.optional);
 }
 
@@ -124,6 +139,7 @@ function details(p){
   var links=el("p",{class:"links"});
   if(p.m) add(links,el("a",{href:mapUrl(p.m),target:"_blank",rel:"noopener",text:"Open in Maps"}));
   if(p.u) add(links,el("a",{href:p.u,target:"_blank",rel:"noopener",text:p.ul||"Website"}));
+  if(p.u2) add(links,el("a",{href:p.u2,target:"_blank",rel:"noopener",text:p.ul2||"Another link"}));
   if(links.childNodes.length) add(d,links);
   return d;
 }
@@ -149,7 +165,8 @@ grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
 list:"M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12",
 coffee:"M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 9h2a3 3 0 1 1 0 6h-2M6 2v2m4-2v2m4-2v2",
 waves:"M2 7q3-3 6 0t6 0 7 0M2 12q3-3 6 0t6 0 7 0M2 17q3-3 6 0t6 0 7 0",
-mask:"M3 8q0-2 2-2h14q2 0 2 2v4q0 3-3 3h-2l-2-3h-4l-2 3H6q-3 0-3-3zM19 6V4q0-1 1-1m-1 12v2q0 3-3 3h-3"
+mask:"M3 8q0-2 2-2h14q2 0 2 2v4q0 3-3 3h-2l-2-3h-4l-2 3H6q-3 0-3-3zM19 6V4q0-1 1-1m-1 12v2q0 3-3 3h-3",
+spa:"M12 5c2.5 3 2.5 8 0 13c-2.5-5-2.5-10 0-13zM12 18c-4 0-7-2.5-8-7c3.5 0 6 1.5 8 7zM12 18c4 0 7-2.5 8-7c-3.5 0-6 1.5-8 7zM5 21h14"
 };
 function icon(name,size=18){
  const ns="http://www.w3.org/2000/svg",i=document.createElementNS(ns,"svg"),p=document.createElementNS(ns,"path");
@@ -177,8 +194,8 @@ cover.style.setProperty('--cover','url(img/'+(photos.coast?photos.coast[0]:'ruin
 if(photos.coast)cover.classList.add('flip');
 let day=DAYS.find(d=>d.ymd.join('-')===new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Cancun'}).format(new Date()).split('-').map(Number).join('-'))||DAYS[0];
 let view='plan', filter='all',term='',savedOnly=false;
-const titles={dive:'VZ’s dive',dinner:'Dinner',lunch:'Lunch',bar:'Drinks',cafe:'Breakfast',swim:'Snorkeling',trip:'Day trip',class:'Class',nye:'New Year’s Eve',beach:'Beach',see:'Sightseeing'};
-const kinds={dive:'mask',dinner:'fork',lunch:'fork',cafe:'coffee',bar:'drink',nye:'drink',see:'walk',beach:'sun',swim:'waves',trip:'map',class:'sun'};
+const titles={dive:'VZ’s dive',dinner:'Dinner',lunch:'Lunch',bar:'Drinks',cafe:'Breakfast',swim:'Snorkeling',trip:'Day trip',class:'Class',spa:'Massage',nye:'New Year’s Eve',beach:'Beach',see:'Sightseeing'};
+const kinds={dive:'mask',dinner:'fork',lunch:'fork',cafe:'coffee',bar:'drink',nye:'drink',see:'walk',beach:'sun',swim:'waves',trip:'map',class:'sun',spa:'spa'};
 /* A place's photo: its own entry in the photo list, another place's entry (ph), or a credited
    free-licence file (img). With none of those it gets a plain tile with its icon. */
 function photoFile(id){const p=P[id],own=photos[p.ph||id];return own?own[0]:p.img?p.img+'.jpg':null}
@@ -203,15 +220,21 @@ function heart(id){
 function meta(p){return div("meta",p.w?span("",icon("pin",16),p.w):null,p.c?span("",icon("money",16),p.c):null)}
 /* When a stop starts: a time set for this day, the plan's own fixed start, the place's opening
    time if that is later than the slot, or the slot's time. */
+function slotTime(s){
+ let t=s.time;
+ (s.timeIf||[]).forEach(([sid,oid,when])=>{const o=day.slots.find(z=>z.id===sid);if(o&&chosen(day,o)===oid)t=when});
+ return t
+}
 function stopTime(s,id){
- if(!id)return s.time;
+ const base=slotTime(s);
+ if(!id)return base;
  const p=P[id];
  if(s.times&&s.times[id])return s.times[id];
  if(p.at)return p.at;
- if(p.open&&p.open>s.time)return p.open;
- return s.time
+ if(p.open&&p.open>base)return p.open;
+ return base
 }
-const timeText=(s,id)=>s.timeLabel||clock(stopTime(s,id));
+const timeText=(s,id)=>s.timeLabel||(id&&P[id].tl)||clock(stopTime(s,id));
 const fixed=s=>s.who==='VZ';
 function select(s,id){choose(day,s,id);if(modal.open)modal.close();renderDay()}
 function typeRow(s,k,label){
@@ -231,7 +254,7 @@ function chips(s,curr){
 function openPlace(id,s,onBack){
  const p=P[id],body=div('inner',typeRow(s,p.k,s?s.label:titles[p.k]),el('h2',{id:"modalTitle"},p.n),p.tag?span('tag',p.tag):null,el('p',null,p.t),meta(p));
  if(id==='rincon'&&photos.rincon)add(body,el('small',null,"Photo shows Chiapas tacos for illustration."));
- if(p.ih||p.vz)add(body,div("menu",el('h3',null,p.k==='class'||p.k==='swim'||p.k==='dive'?'Good to know':'What to order'),eats(p)));
+ if(p.ih||p.vz)add(body,div("menu",el('h3',null,['dinner','lunch','cafe','bar'].includes(p.k)?'What to order':'Good to know'),eats(p)));
  add(body,details(p));
  if(s&&!(fixed(s)&&s.opts.length<2))add(body,div("modalActions",onBack?button("btn","Back to choices",onBack,"All options"):null,
  chosen(day,s)!==id?button("btn primary","Choose "+p.n,()=>select(s,id),"Choose this"):fixed(s)?null:button("btn",(s.optional?"Remove ":"Skip ")+s.label,()=>select(s,null),s.optional?"Remove":"Skip this stop"),
@@ -240,10 +263,10 @@ function openPlace(id,s,onBack){
 }
 function swap(s){
  let curr=chosen(day,s);
- const body=div("inner choices",typeRow(s,P[s.opts[0]].k,clock(s.time)),el("h2",{id:"modalTitle"},s.label+" options"));
+ const body=div("inner choices",typeRow(s,P[s.opts[0]].k,clock(slotTime(s))),el("h2",{id:"modalTitle"},s.label+" options"));
  s.opts.forEach((id,i)=>{const p=P[id];
  add(body,div("choice"+(id===curr?' current':''),
- button("preview","Details for "+p.n,()=>openPlace(id,s,()=>swap(s)),picture(id),div("",el('strong',null,p.n),!i&&!s.optional&&s.opts.length>1?el('small',{class:'sugg'},'Suggested'):null,el("small",null,p.w),el("small",null,p.c),stopTime(s,id)!==s.time&&!s.timeLabel?el('small',{class:'timing'},'Starts at '+clock(stopTime(s,id))):null,span("more","Details"))),
+ button("preview","Details for "+p.n,()=>openPlace(id,s,()=>swap(s)),picture(id),div("",el('strong',null,p.n),!i&&!s.optional&&s.opts.length>1?el('small',{class:'sugg'},'Suggested'):null,el("small",null,p.w),el("small",null,p.c),stopTime(s,id)!==slotTime(s)&&!s.timeLabel&&!P[id].tl?el('small',{class:'timing'},'Starts at '+clock(stopTime(s,id))):null,span("more","Details"))),
  button('choose','Choose '+p.n,()=>select(s,id),id===curr?icon("check",19):"Choose")))});
  if(!fixed(s))add(body,button("btn",s.optional?"Leave this out":"Leave this time free",()=>select(s,null),s.optional?"Leave this out":"Leave this time free"));show(body)
 }
@@ -261,7 +284,7 @@ function emptyCard(s){
  return el('article',{class:'card empty-slot'},div('body',typeRow(s,k,s.label),
   el('h3',null,s.optional?s.label+'?':s.label+' · free time'),
   el('p',null,s.optional?'Nothing is planned here. Tap one to add it.':'You left this free. Tap one to put it back.'),
-  div('meta',span('',icon('clock',16),'Around '+clock(s.time))),chips(s,null),
+  div('meta',span('',icon('clock',16),'Around '+clock(slotTime(s)))),chips(s,null),
   div('actions',s.optional?span('change','Skipped by default'):button('more','Restore '+s.label,()=>select(s,s.opts[0]),'Restore'),button('change','Compare all options for '+s.label,()=>swap(s),icon('swap',16),'Compare all ('+s.opts.length+')'))))
 }
 function notes(){
