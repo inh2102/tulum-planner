@@ -353,7 +353,7 @@ function route(){
 function paintFoot(){
  const f=$("#foot"),link=(url,t)=>el("a",{href:url,target:"_blank",rel:"noopener"},t);
  const list=el("ul");
- T.CREDITS.forEach(([t,n,l,path])=>add(list,el("li",null,link("https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(path.replace(/ /g,"_")),t)," by "+n+" ("+l+", cropped and resized)")));
+ T.CREDITS.forEach(([t,n,l,path,url])=>add(list,el("li",null,link(url||"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(path.replace(/ /g,"_")),t)," by "+n+" ("+l+", cropped and resized)")));
  for(const [id,[file,url]] of Object.entries(photos))add(list,el("li",null,link(url,id==='coast'?'Tulum coast · Spencer Watson via Sovereign':id==='rincon'?'Chiapas tacos · illustrative':P[id]?P[id].n:id)," · "+new URL(url).hostname.replace(/^www\./,'')));
  const extra=Object.keys(photos).length?" Event photos show the venues or past events.":"";
  f.replaceChildren(span("",syncState==='shared'?'Changes shared with editors.':'Changes are saved in this browser.'),el("p",{class:"legend"},whoChips("IH"),"IH only",whoChips("VZ"),"VZ only",whoChips("both"),"together",el('i',{class:'divedot','aria-hidden':'true'}),"VZ dives that day"),el("details",null,el("summary",null,"Sources & photo credits",icon('down',15)),el("p",null,T.CHECKED+extra),list))
