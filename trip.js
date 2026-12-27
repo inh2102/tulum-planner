@@ -139,21 +139,21 @@ var DAYS=[
  {id:"late",label:"Massage",time:"17:30",who:"both",opts:["massage_cacao","massage_energy"]},
  {id:"dinner",label:"Dinner",time:"19:30",who:"both",opts:["wang","chiapaneca","charlies","tu","mestixa","cham","coqueta","hoja","burrito","negro"]},
  {id:"drink",label:"Drinks",time:"21:30",who:"both",optional:true,opts:["batey","guarida","santino"]}]},
-{id:"thu31",dow:"Thu",date:"31",long:"Thursday 31 December",ymd:[2026,12,31],title:"New Year’s Eve: turtles, then the ruins",
- lines:[["both","Together all day, no diving. Turtles at Akumal first thing, brunch back in town, the Tulum ruins late in the afternoon, then dinner and midnight in town."]],
- note:"Guides list the Tulum ruins as open daily, 8:00–17:00, but no holiday hours are posted for 31 December, and nothing confirms the Muyil boats either. To be safe, pick Tulum ruins for the morning; the afternoon then switches to the beach. In town tonight, ask the price per person before you sit down: some places run a set menu. Hartwood posts 17:00–24:00.",
+{id:"thu31",dow:"Thu",date:"31",long:"Thursday 31 December",ymd:[2026,12,31],title:"New Year’s Eve: Gran Cenote, then the ruins",
+ lines:[["both","Together all day, no diving. Snorkelling Gran Cenote when it opens at 8:00, brunch back in town, the Tulum ruins late in the afternoon, then dinner and midnight in town."]],
+ note:"Guides list the Tulum ruins as open daily, 8:00–17:00, but no holiday hours are posted for 31 December, and nothing confirms the Muyil boats either. Gran Cenote posts no holiday hours; its usual day is 8:00 to about 16:45. To be safe, pick Tulum ruins for the morning; the afternoon then switches to the beach. In town tonight, ask the price per person before you sit down: some places run a set menu. Hartwood posts 17:00–24:00.",
  slots:[
- {id:"day",label:"Morning",time:"08:00",who:"both",opts:["akumal","ruins_am","muyil","coba_only","coba_loop"]},
+ {id:"day",label:"Morning",time:"08:00",who:"both",opts:["gran","akumal","ruins_am","muyil","coba_only","coba_loop"]},
  {id:"brunch",label:"Brunch",time:"10:30",timeIf:[["day","akumal","12:00"]],who:"both",opts:["botanica","delcielo","babel","liefs","hoja_am","kibok"]},
- {id:"after",label:"Afternoon",time:"13:30",who:"both",opts:["ruins_pm","jaguar_beach","pool","gran","zacil","massage_energy"]},
+ {id:"after",label:"Afternoon",time:"13:30",who:"both",opts:["ruins_pm","jaguar_beach","pool","zacil","massage_energy"]},
  {id:"dinner",label:"Dinner",time:"19:30",who:"both",opts:["mestixa","negro","tu","cham","coqueta","hoja","liefs_pm"]},
  {id:"nye",label:"New Year's Eve",time:"21:30",who:"both",opts:["nye_town","nye_pandora","nye_holistika","nye_dinner","nye_zamna"]}]},
 {id:"fri1",dow:"Fri",date:"1",long:"Friday 1 January",ymd:[2027,1,1],title:"New Year’s Day: the cenote snorkel",
- lines:[["both","Together all day, no diving. A late breakfast, then snorkelling Gran Cenote side by side: caverns you can see from the surface, and small turtles."]],
- note:"New Year's Day. Liefs and Hartwood post holiday hours and La Guarida posts that it is closed. Every other place shows its usual hours with Google's warning that they may differ, so message Ukami before you ride out. Gran Cenote posts no holiday hours; its usual day is 8:00 to about 16:45, so go early enough to turn around if the gate is shut.",
+ lines:[["both","Together all day, no diving. A late breakfast, then snorkelling a cenote side by side."]],
+ note:"New Year's Day. Liefs and Hartwood post holiday hours and La Guarida posts that it is closed. Every other place shows its usual hours with Google's warning that they may differ, so message the cenote and Ukami before you ride out.",
  slots:[
  {id:"breakfast",label:"Late breakfast",time:"09:30",who:"both",opts:["liefs","delcielo","botanica","hoja_am","kibok"]},
- {id:"day",label:"Cenote snorkel",time:"11:00",who:"both",opts:["gran","casa_cenote","taakbiha","snorkel_day","zacil","muyil","akumal"]},
+ {id:"day",label:"Cenote snorkel",time:"11:00",who:"both",opts:["casa_cenote","gran","taakbiha","snorkel_day","zacil","muyil","akumal"]},
  {id:"late",label:"Late afternoon",time:"17:00",who:"both",opts:["pool","temazcal","massage_energy","loop"]},
  {id:"dinner",label:"Last dinner",time:"20:00",who:"both",opts:["ukami","mezzanine","arca","hartwood","ziggys","liefs_pm","negro","mestixa"]},
  {id:"drink",label:"Drinks",time:"22:00",who:"both",optional:true,opts:["santino","batey"]}]},
@@ -172,7 +172,7 @@ var TODO=[
 {id:"splurge",b:"Reserve the last dinner",p:"Ukami on OpenTable for Fri 1 Jan, or Hartwood, which posts 17:00–23:00 that night."},
 {id:"class",b:"Book the cooking class, if you want it",p:"Rivera Kitchen, Tue 29 at 16:00. Say vegetarian and no dairy. It only fits if IH skips Tuesday's tour, which gets back between 17:00 and 18:00."},
 {id:"sun",b:"Small sport sunscreen for VZ",p:"She asked IH to pick one up. None is allowed in cenotes or the canal, so pack a rash guard and a hat too."},
-{id:"jan1",b:"On the 31st, message Friday's places",p:"Ukami shows its usual hours for 1 Jan with Google's warning that they may differ. Gran Cenote posts no holiday hours, so ask a taxi driver or the hotel desk whether it is open."}
+{id:"jan1",b:"On the 31st, message Friday's places",p:"Casa Cenote and Ukami show their usual hours for 1 Jan with Google's warning that they may differ."}
 ];
 
 var KNOW=[
