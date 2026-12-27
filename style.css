@@ -141,3 +141,13 @@ footer ul{columns:1}.inner{padding:23px 18px}.banner{height:205px}.preview{gap:9
 .inner .typerow{padding-right:38px}
 @media(max-width:720px){.compact .chips,.compact .tag{display:none}.preview .tile{width:60px;height:78px}.empty-slot .body{padding-top:19px}.av{width:25px;height:25px}}
 @media(max-width:365px){.preview .tile{width:49px}}
+
+/* The travellers' own photos: faces in the circles, their picture as the banner. */
+.avatars span{overflow:hidden}.avatars img,.av img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+.av.pic{overflow:hidden;background:var(--soft)}.av.pic.ih{box-shadow:0 0 0 1.5px #3aa697}.av.pic.vz{box-shadow:0 0 0 1.5px #e39a7d}
+#cover.ours{background:#1b0d16}#cover.ours:before{background-position:50% 47%}
+#cover.ours:after{background:linear-gradient(90deg,#12070fbd,#12070f59 46%,transparent 78%),linear-gradient(0deg,#12070f73,transparent 55%)}
+body[data-view=plan] #cover.ours:before{background-position:50% 43%}
+body[data-view=plan] #cover.ours #trip{height:clamp(280px,26vw,400px)}
+@media(max-width:720px){body[data-view=plan] #cover.ours #trip{height:320px;justify-content:flex-end;padding-bottom:58px}
+body[data-view=plan] #cover.ours:before{background-position:70% 50%}#cover.ours:before{background-position:50% 30%}#cover.ours #trip{height:230px;justify-content:flex-end;padding-bottom:20px}}

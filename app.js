@@ -123,11 +123,17 @@ function whoChips(w){
   if(!w) return null;
   var list=w==="both"?["IH","VZ"]:[w];
   return el("span",{class:"who",role:"img","aria-label":w==="both"?"IH and VZ together":w+" only"},
-    list.map(function(x){ return el("span",{class:"av "+x.toLowerCase(),"aria-hidden":"true",text:x}); }));
+    list.map(function(x){ return face("span",x); }));
+}
+/* One traveller's circle: their photo when the trip has one, else their initials. */
+function face(tag,x,named){
+  var f=T.PEOPLE&&T.PEOPLE[x], hide=named?null:"true";
+  return f? el(tag,{class:"av pic "+x.toLowerCase(),"aria-hidden":hide},el("img",{src:"img/"+f+".jpg",alt:named?x:""}))
+          : el(tag,{class:"av "+x.toLowerCase(),"aria-hidden":hide,text:x});
 }
 function eats(p){
-  return [p.ih?el("p",{class:"who-eats"},el("b",{class:"av ih",text:"IH"}),el("span",null,p.ih)):null,
-          p.vz?el("p",{class:"who-eats"},el("b",{class:"av vz",text:"VZ"}),el("span",null,p.vz)):null];
+  return [p.ih?el("p",{class:"who-eats"},face("b","IH",true),el("span",null,p.ih)):null,
+          p.vz?el("p",{class:"who-eats"},face("b","VZ",true),el("span",null,p.vz)):null];
 }
 function details(p){
   var d=el("div",{class:"details"}), dl=el("dl");
@@ -190,8 +196,9 @@ function paintTheme(){
 theme.onclick=()=>{themePref=isDark()?'light':'dark';remember('theme',themePref);paintTheme()};paintTheme();
 /* The cover photo comes from the photo list when it has one, else from a free-licence photo. */
 const cover=$("#cover");
-cover.style.setProperty('--cover','url(img/'+(photos.coast?photos.coast[0]:'ruins.jpg')+')');
-if(photos.coast)cover.classList.add('flip');
+cover.style.setProperty('--cover','url(img/'+(T.COVER?T.COVER+'.jpg':photos.coast?photos.coast[0]:'ruins.jpg')+')');
+if(T.COVER)cover.classList.add('ours');else if(photos.coast)cover.classList.add('flip');
+if(T.PEOPLE)document.querySelectorAll('.avatars span').forEach(s=>{const x=s.textContent,f=T.PEOPLE[x];if(f)s.replaceChildren(el('img',{src:'img/'+f+'.jpg',alt:x}))});
 let day=DAYS.find(d=>d.ymd.join('-')===new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Cancun'}).format(new Date()).split('-').map(Number).join('-'))||DAYS[0];
 let view='plan', filter='all',term='',savedOnly=false;
 const titles={dive:'VZ’s dive',dinner:'Dinner',lunch:'Lunch',bar:'Drinks',cafe:'Breakfast',swim:'Snorkeling',trip:'Day trip',class:'Class',spa:'Massage',nye:'New Year’s Eve',beach:'Beach',see:'Sightseeing'};

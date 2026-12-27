@@ -240,6 +240,9 @@ var CREDITS=[
 ["Av. Tulum","Dennis Sylvester Hurd","CC BY 2.0","Tulum Big Street, Quintana Roo Mexico January 2021.jpg"]
 ];
 
-return {P:P,KINDS:KINDS,DAYS:DAYS,TODO:TODO,KNOW:KNOW,CREDITS:CREDITS,
+/* The travellers' own photos: one face each, and the banner across the top. Files are in img/. */
+var PEOPLE={IH:"ih",VZ:"vz"}, COVER="group";
+
+return {P:P,KINDS:KINDS,DAYS:DAYS,TODO:TODO,KNOW:KNOW,CREDITS:CREDITS,PEOPLE:PEOPLE,COVER:COVER,
  CHECKED:"Hours are the ones each place posts on Google Maps, read on 26 December 2026. Food notes come from menus and from diners' reviews. Prices are in Mexican pesos unless marked US$."};
 })();
