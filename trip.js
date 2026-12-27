@@ -149,11 +149,11 @@ var DAYS=[
  {id:"dinner",label:"Dinner",time:"19:30",who:"both",opts:["mestixa","negro","tu","cham","coqueta","hoja","liefs_pm"]},
  {id:"nye",label:"New Year's Eve",time:"21:30",who:"both",opts:["nye_town","nye_pandora","nye_holistika","nye_dinner","nye_zamna"]}]},
 {id:"fri1",dow:"Fri",date:"1",long:"Friday 1 January",ymd:[2027,1,1],title:"New Year’s Day: the cenote snorkel",
- lines:[["both","Together all day, no diving. A late breakfast, then snorkelling a cenote side by side."]],
- note:"New Year's Day. Liefs and Hartwood post holiday hours and La Guarida posts that it is closed. Every other place shows its usual hours with Google's warning that they may differ, so message the cenote and Ukami before you ride out.",
+ lines:[["both","Together all day, no diving. A late breakfast, then snorkelling Gran Cenote side by side: caverns you can see from the surface, and small turtles."]],
+ note:"New Year's Day. Liefs and Hartwood post holiday hours and La Guarida posts that it is closed. Every other place shows its usual hours with Google's warning that they may differ, so message Ukami before you ride out. Gran Cenote posts no holiday hours; its usual day is 8:00 to about 16:45, so go early enough to turn around if the gate is shut.",
  slots:[
  {id:"breakfast",label:"Late breakfast",time:"09:30",who:"both",opts:["liefs","delcielo","botanica","hoja_am","kibok"]},
- {id:"day",label:"Cenote snorkel",time:"11:00",who:"both",opts:["casa_cenote","gran","taakbiha","snorkel_day","zacil","muyil","akumal"]},
+ {id:"day",label:"Cenote snorkel",time:"11:00",who:"both",opts:["gran","casa_cenote","taakbiha","snorkel_day","zacil","muyil","akumal"]},
  {id:"late",label:"Late afternoon",time:"17:00",who:"both",opts:["pool","temazcal","massage_energy","loop"]},
  {id:"dinner",label:"Last dinner",time:"20:00",who:"both",opts:["ukami","mezzanine","arca","hartwood","ziggys","liefs_pm","negro","mestixa"]},
  {id:"drink",label:"Drinks",time:"22:00",who:"both",optional:true,opts:["santino","batey"]}]},
@@ -172,7 +172,7 @@ var TODO=[
 {id:"splurge",b:"Reserve the last dinner",p:"Ukami on OpenTable for Fri 1 Jan, or Hartwood, which posts 17:00–23:00 that night."},
 {id:"class",b:"Book the cooking class, if you want it",p:"Rivera Kitchen, Tue 29 at 16:00. Say vegetarian and no dairy. It only fits if IH skips Tuesday's tour, which gets back between 17:00 and 18:00."},
 {id:"sun",b:"Small sport sunscreen for VZ",p:"She asked IH to pick one up. None is allowed in cenotes or the canal, so pack a rash guard and a hat too."},
-{id:"jan1",b:"On the 31st, message Friday's places",p:"Casa Cenote and Ukami show their usual hours for 1 Jan with Google's warning that they may differ."}
+{id:"jan1",b:"On the 31st, message Friday's places",p:"Ukami shows its usual hours for 1 Jan with Google's warning that they may differ. Gran Cenote posts no holiday hours, so ask a taxi driver or the hotel desk whether it is open."}
 ];
 
 var KNOW=[
