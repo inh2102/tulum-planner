@@ -69,10 +69,6 @@ window.photos={
   "eufemia.jpg",
   "https://www.opentable.com.mx/r/taqueria-la-eufemia-tulum?avt=eyJ2IjoyLCJtIjoxLCJwIjowLCJzIjowLCJuIjowfQ&source=serp"
  ],
- "guarida": [
-  "guarida.jpg",
-  "https://mindtrip.ai/restaurant/tulum-quintana-roo/la-guarida/re-dc6gY1df"
- ],
  "batey": [
   "batey.jpg",
   "https://uk.pinterest.com/pin/batey-mojito-guarapo-bar-tulum-2019-all-you-need-to-know-before-you-go-with-photos-tripadvisor--434667801537532077/"
